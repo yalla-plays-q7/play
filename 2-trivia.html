@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>مين الأذكى؟ | تحدي المعلومات المصرية</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(160deg,#1b1340,#3a1c71 55%,#b0472f);color:#fff;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;padding:18px;display:flex;flex-direction:column;min-height:100vh}
+h1{font-size:34px;margin:10px 0 4px;text-align:center}
+.sub{text-align:center;opacity:.85;margin-bottom:18px}
+.card{background:rgba(255,255,255,.1);border-radius:20px;padding:18px;margin-bottom:14px;backdrop-filter:blur(4px)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;margin:10px 0;font-size:20px;font-weight:700;color:#1b1340;background:#ffd23f;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:#fff}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:8px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:100%;background:#4ade80;transition:width .1s linear}
+.q{font-size:24px;line-height:1.5;font-weight:700;text-align:center;margin:8px 0 14px;min-height:110px;display:flex;align-items:center;justify-content:center}
+.ans{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;margin:8px 0;font-size:19px;font-weight:600;background:#fff;color:#1b1340;cursor:pointer;font-family:inherit}
+.ans.ok{background:#22c55e;color:#fff}.ans.no{background:#ef4444;color:#fff}
+.big{font-size:64px;text-align:center;margin:6px 0}
+.score{font-size:46px;text-align:center;font-weight:800}
+.rank{text-align:center;font-size:22px;margin:6px 0 12px}
+.fact{text-align:center;font-size:15px;opacity:.9;min-height:22px;margin-top:6px}
+</style></head><body><div id="app"></div>
+<script>
+var Q=[
+["إيه عاصمة مصر؟",["القاهرة","الإسكندرية","أسوان","طنطا"],0],
+["أطول نهر في مصر اسمه؟",["نهر النيل","نهر الفرات","نهر الأردن","ترعة السويس"],0],
+["مين اللي بنى الهرم الأكبر؟",["خوفو","رمسيس الثاني","توت عنخ آمون","أحمس"],0],
+["كام عدد محافظات مصر؟",["27","20","30","24"],0],
+["قناة السويس بتوصل بين أنهي بحرين؟",["الأحمر والمتوسط","الأسود والمتوسط","العرب والأحمر","الأبيض والأسود"],0],
+["إيه أشهر أكلة مصرية في الشارع؟",["كشري","بيتزا","سوشي","برجر"],0],
+["مين لقبه كوكب الشرق؟",["أم كلثوم","فيروز","شادية","أسمهان"],0],
+["أعلى جبل في مصر؟",["جبل كاترين","جبل موسى","جبل المقطم","جبل عتاقة"],0],
+["معبد أبو سمبل في أنهي محافظة؟",["أسوان","الأقصر","المنيا","سوهاج"],0],
+["مين الكاتب المصري الحاصل على نوبل في الأدب؟",["نجيب محفوظ","طه حسين","توفيق الحكيم","يوسف إدريس"],0],
+["الأهلي نادي بيلعب في أنهي رياضة أكتر حاجة؟",["كرة القدم","الجولف","الهوكي","البولينج"],0],
+["العملة المصرية اسمها؟",["الجنيه","الدينار","الريال","الدرهم"],0],
+["مصر فيها أكبر مدينة في أفريقيا من حيث السكان، هي؟",["القاهرة","لاجوس","نيروبي","الدار البيضاء"],0],
+["أبو الهول موجود في أنهي منطقة؟",["الجيزة","سقارة","دهشور","الفيوم"],0],
+["واحة سيوة في أنهي محافظة؟",["مطروح","الوادي الجديد","شمال سيناء","البحر الأحمر"],0],
+["عيد الشرطة في أنهي شهر؟",["يناير","مارس","يوليو","أكتوبر"],0],
+["حرب أكتوبر كانت سنة كام؟",["1973","1967","1956","1982"],0],
+["مين اتسمى بـ العندليب الأسمر؟",["عبد الحليم حافظ","محمد منير","عمرو دياب","محمد فؤاد"],0],
+["مين لاعب كرة القدم المصري المشهور في ليفربول؟",["محمد صلاح","أحمد حجازي","محمد النني","تريزيجيه"],0],
+["ملك الفراعنة اللي قناعه الذهبي مشهور؟",["توت عنخ آمون","خوفو","منقرع","أخناتون"],0],
+["أشهر مشروب شتوي مصري بيتباع في الشارع؟",["السحلب","الموهيتو","الشاي المثلج","الكولا"],0],
+["مدينة بورسعيد على أنهي بحر؟",["المتوسط","الأحمر","الأسود","الأدرياتيكي"],0],
+["كام يوم في السنة الكبيسة؟",["366","365","364","367"],0],
+["المتحف المصري الكبير جنب أنهي أهرامات؟",["الجيزة","دهشور","اللاهون","ميدوم"],0],
+["فيلم \"اللمبي\" بطله؟",["محمد سعد","أحمد حلمي","هاني رمزي","أحمد مكي"],0],
+["أكبر محافظة في مصر مساحةً؟",["الوادي الجديد","الجيزة","أسوان","مطروح"],0],
+["العلم المصري فيه إيه في النص؟",["نسر صلاح الدين","هلال","نجمة","شمس"],0],
+["الفطير المشلتت بيتاكل مع؟",["عسل وجبنة","سلطة","شوربة","مكرونة"],0]
+];
+Q=Q.filter(function(q){return q[2]>=0});
+var FACTS=["مصر فيها أكتر من ٣٠٠٠ سنة تاريخ مكتوب!","النيل أطول نهر في العالم تقريبًا.","الهرم الأكبر فضل أطول مبنى في العالم لحوالي ٣٨٠٠ سنة.","القاهرة اسمها \"أم الدنيا\"."];
+var app=document.getElementById("app"),state={};
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function best(){try{return +localStorage.getItem("trv_best")||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem("trv_best",v)}catch(e){}}
+function home(){app.innerHTML='<div class="big">🧠</div><h1>مين الأذكى؟</h1><div class="sub">تحدي المعلومات المصرية</div><div class="card"><div style="text-align:center">أفضل نتيجة: <b>'+best()+'</b></div></div><button class="btn" id="go">يلا نلعب!</button><div class="fact">١٠ أسئلة، ١٥ ثانية لكل سؤال. شاطر؟</div>';
+document.getElementById("go").onclick=start}
+function start(){state={qs:sh(Q).slice(0,10),i:0,score:0,streak:0};next()}
+function next(){
+var s=state;if(s.i>=s.qs.length)return end();
+var q=s.qs[s.i],opts=sh(q[1].map(function(t,k){return{t:t,c:k===q[2]}}));
+s.t=15;s.locked=false;
+app.innerHTML='<div class="top"><span>سؤال '+(s.i+1)+'/10</span><span>🔥 '+s.streak+'</span><span>⭐ '+s.score+'</span></div><div class="bar"><i id="bar"></i></div><div class="q">'+q[0]+'</div><div id="opts"></div><div class="fact" id="fb"></div>';
+var box=document.getElementById("opts");
+opts.forEach(function(o){var b=document.createElement("button");b.className="ans";b.textContent=o.t;b.onclick=function(){pick(b,o,opts)};b._o=o;box.appendChild(b)});
+clearInterval(s.iv);s.iv=setInterval(function(){s.t-=.1;var bar=document.getElementById("bar");if(bar){bar.style.width=(s.t/15*100)+"%";if(s.t<5)bar.style.background="#ef4444"}if(s.t<=0){clearInterval(s.iv);pick(null,{c:false},opts)}},100)}
+function pick(btn,o,opts){
+var s=state;if(s.locked)return;s.locked=true;clearInterval(s.iv);
+var bs=document.querySelectorAll(".ans");bs.forEach(function(b){if(b._o.c)b.classList.add("ok")});
+var fb=document.getElementById("fb");
+if(o.c){s.streak++;var pts=100+Math.round(s.t*6)+(s.streak>2?50:0);s.score+=pts;fb.textContent="✔ صح! +"+pts}
+else{if(btn)btn.classList.add("no");s.streak=0;fb.textContent=btn?"✘ غلط يا معلم":"⏰ الوقت خلص"}
+s.i++;setTimeout(next,1100)}
+function end(){
+var s=state,b=best(),nb=s.score>b;if(nb)setBest(s.score);
+var r=s.score>1400?"🏆 عبقري! أم الدنيا فخورة بيك":s.score>900?"👏 شاطر جدًا":s.score>450?"🙂 كويس، حاول تاني":"😅 محتاج مذاكرة شوية";
+app.innerHTML='<div class="big">🎉</div><div class="score">'+s.score+'</div><div class="rank">'+r+'</div>'+(nb?'<div class="card" style="text-align:center">رقم قياسي جديد! 🔥</div>':'')+'<button class="btn" id="again">العب تاني</button><button class="btn alt" id="share">شارك نتيجتك</button><div class="fact" id="sf"></div>';
+document.getElementById("again").onclick=start;
+document.getElementById("share").onclick=function(){var t="جبت "+s.score+" في تحدي المعلومات المصرية! تقدر تكسرني؟";if(navigator.share){navigator.share({text:t,url:location.href}).catch(function(){})}else{document.getElementById("sf").textContent=t}}}
+home();
+</script></body></html>
