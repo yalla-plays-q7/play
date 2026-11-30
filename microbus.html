@@ -8,7 +8,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .ov p{font-size:18px;margin:6px 0}
 .b{margin-top:16px;padding:14px 36px;font-size:22px;font-weight:700;border:0;border-radius:16px;background:#ffd23f;color:#222;font-family:inherit}
 .hide{display:none}.b{cursor:pointer;font-family:inherit}
-</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b1340"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><div id="w"><canvas id="c"></canvas>
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b1340"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="sfx.js"></script></head><body><div id="w"><canvas id="c"></canvas>
 <div class="ov" id="ov"><div style="font-size:70px">🚐</div><h1>الميكروباص</h1><p>اسحب صباعك يمين وشمال عشان تحرك الميكروباص (أو دوس على الجنب)</p><p>خد الفلوس 🪙 وابعد عن العقبات</p><p id="bs"></p><button class="b" id="play">ابدأ</button></div></div>
 <script>
 var cv=document.getElementById("c"),x=cv.getContext("2d"),W,H,dpr;
@@ -47,13 +47,13 @@ document.addEventListener("keydown",function(e){if(!run)return;if(e.key==="Arrow
 function loop(t){
 var dt=Math.min((t-last)/1000||0,.05);last=t;
 if(run){
- speed=Math.min(260+score*.9,620);
+ speed=Math.min(260+score*.9,620);if(window.SFX)SFX.engine(speed);
  score+=dt*speed/40;
  spawnT-=dt*speed;if(spawnT<=0){spawn();spawnT=Math.max(190,330-score*.6)}
  var ox=px;px+=(tx-px)*(1-Math.exp(-dt*16));vx=(px-ox)/Math.max(dt,.001);
  var py=H*.78,hit=false;
  ob.forEach(function(o){o.y+=speed*dt;if(Math.abs(o.y-py)<38&&Math.abs(lx(o.l)-px)<34)hit=true});
- coins=coins.filter(function(c){c.y+=speed*dt;if(Math.abs(c.y-py)<40&&Math.abs(lx(c.l)-px)<38){coinsN++;return false}return c.y<H+50});
+ coins=coins.filter(function(c){c.y+=speed*dt;if(Math.abs(c.y-py)<40&&Math.abs(lx(c.l)-px)<38){coinsN++;if(window.SFX)SFX.coin();return false}return c.y<H+50});
  ob=ob.filter(function(o){return o.y<H+60});
  roadOff=(roadOff+speed*dt)%80;
  if(hit)die();
@@ -78,10 +78,10 @@ function newSeed(){return Math.floor(Math.random()*1e9)+1}
 function link(sc){return location.href.split("#")[0]+"#m="+seed+"."+sc}
 function shareBtn(sc){var t="اتحداك! جبت "+sc+" في لعبة الميكروباص. اكسرني: "+link(sc);
  return '<a class="b" style="text-decoration:none;display:inline-block;background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">📲 تحدي صاحبك على واتساب</a>'}
-function go(){document.getElementById("ov").classList.add("hide");reset();run=true}
+function go(){document.getElementById("ov").classList.add("hide");reset();run=true;if(window.SFX)SFX.engineStart()}
 function startSolo(){mode='solo';chal=null;duo=null;seed=newSeed();go()}
 function startDuo(){mode='duo';chal=null;seed=newSeed();duo={p:1,s1:0,s2:0};ov('<h1>لاعبين ٢</h1><p>نفس الطريق للاتنين، كل واحد بدوره</p><button class="b" id="g">دور اللاعب ١ ▶</button>');document.getElementById("g").onclick=go}
-function die(){run=false;over=true;var sc=fin();
+function die(){run=false;over=true;if(window.SFX){SFX.engineStop();SFX.crash()}var sc=fin();
  if(mode==='solo'){var nb=sc>best;if(nb){best=sc;try{localStorage.setItem("mb_best",sc)}catch(e){}}
   ov('<div style="font-size:70px">💥</div><h1>خبطت!</h1><p>النتيجة: <b>'+sc+'</b> ('+coinsN+' فلوس)</p><p>'+(nb?"رقم قياسي جديد! 🔥":"أفضل نتيجة: "+best)+'</p><button class="b" id="a">جرب تاني</button>'+shareBtn(sc)+'<button class="b" id="d" style="background:#fff">لاعبين ٢ على نفس الموبايل</button>');
   document.getElementById("a").onclick=startSolo;document.getElementById("d").onclick=startDuo}
