@@ -8,7 +8,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .ov p{font-size:18px;margin:6px 0}
 .b{margin-top:16px;padding:14px 36px;font-size:22px;font-weight:700;border:0;border-radius:16px;background:#ffd23f;color:#222;font-family:inherit}
 .hide{display:none}.b{cursor:pointer;font-family:inherit}
-</style></head><body><div id="w"><canvas id="c"></canvas>
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b1340"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><div id="w"><canvas id="c"></canvas>
 <div class="ov" id="ov"><div style="font-size:70px">🚐</div><h1>الميكروباص</h1><p>اسحب صباعك يمين وشمال عشان تحرك الميكروباص (أو دوس على الجنب)</p><p>خد الفلوس 🪙 وابعد عن العقبات</p><p id="bs"></p><button class="b" id="play">ابدأ</button></div></div>
 <script>
 var cv=document.getElementById("c"),x=cv.getContext("2d"),W,H,dpr;
@@ -100,4 +100,4 @@ function home(){var h='<div style="font-size:70px">🚐</div><h1>الميكرو�
 (function(){var m=/#m=(\d+)\.(\d+)/.exec(location.hash);if(m)chal={seed:+m[1],score:+m[2]}})();
 home();
 reset();requestAnimationFrame(function(t){last=t;loop(t)});
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script></body></html>
