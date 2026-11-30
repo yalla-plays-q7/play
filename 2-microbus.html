@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>الميكروباص | ماتخبطش</title>
+<style>
+html,body{margin:0;height:100%;background:#111;overflow:hidden;touch-action:manipulation;font-family:system-ui,Tahoma,sans-serif;-webkit-user-select:none;user-select:none}
+#w{position:relative;height:100%;max-width:480px;margin:0 auto}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;background:rgba(0,0,0,.55);padding:20px}
+.ov h1{font-size:40px;margin:6px}
+.ov p{font-size:18px;margin:6px 0}
+.b{margin-top:16px;padding:14px 36px;font-size:22px;font-weight:700;border:0;border-radius:16px;background:#ffd23f;color:#222;font-family:inherit}
+.hide{display:none}.b{cursor:pointer;font-family:inherit}
+</style></head><body><div id="w"><canvas id="c"></canvas>
+<div class="ov" id="ov"><div style="font-size:70px">🚐</div><h1>الميكروباص</h1><p>اسحب صباعك يمين وشمال عشان تحرك الميكروباص (أو دوس على الجنب)</p><p>خد الفلوس 🪙 وابعد عن العقبات</p><p id="bs"></p><button class="b" id="play">ابدأ</button></div></div>
+<script>
+var cv=document.getElementById("c"),x=cv.getContext("2d"),W,H,dpr;
+function rs(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+window.addEventListener("resize",rs);rs();
+function mkrng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rnd=Math.random,seed=1,mode='solo',chal=null,duo=null;
+var LANES=3,tx=0,vx=0,ob,coins,lane,px,score,coinsN,speed,run,last,spawnT,best=0,roadOff=0,over=false;
+try{best=+localStorage.getItem("mb_best")||0}catch(e){}
+var EM=["🛺","🚧","🐈","🚜","🐐"];
+function lx(l){var rw=W*.86,x0=(W-rw)/2;return x0+rw/LANES*(l+.5)}
+function reset(){rnd=mkrng(seed);ob=[];coins=[];lane=1;px=lx(1);tx=px;vx=0;score=0;coinsN=0;speed=260;spawnT=0;over=false}
+function spawn(){
+var l=Math.floor(rnd()*LANES);
+if(rnd()<.75){ob.push({l:l,y:-60,e:EM[Math.floor(rnd()*EM.length)]});
+ if(rnd()<.35){var l2=(l+1+Math.floor(rnd()*2))%LANES;ob.push({l:l2,y:-60,e:EM[Math.floor(rnd()*EM.length)]})}}
+var cl=Math.floor(rnd()*LANES);if(rnd()<.7)for(var i=0;i<3;i++)coins.push({l:cl,y:-140-i*50});}
+function minX(){return lx(0)-W*.04}function maxX(){return lx(LANES-1)+W*.04}
+function snap(x){var best=0,bd=1e9;for(var i=0;i<LANES;i++){var d=Math.abs(lx(i)-x);if(d<bd){bd=d;best=i}}return best}
+function stepLane(d){lane=Math.max(0,Math.min(LANES-1,lane+d));tx=lx(lane)}
+var dr=null;
+cv.addEventListener("pointerdown",function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ var r=cv.getBoundingClientRect();dr={id:e.pointerId,x0:e.clientX-r.left,s0:tx,t0:performance.now(),moved:false,lx:e.clientX,lt:performance.now(),v:0}});
+cv.addEventListener("pointermove",function(e){if(!dr||e.pointerId!==dr.id||!run)return;e.preventDefault();
+ var r=cv.getBoundingClientRect(),x=e.clientX-r.left,dx=x-dr.x0;
+ if(Math.abs(dx)>8)dr.moved=true;
+ if(dr.moved){tx=Math.max(minX(),Math.min(maxX(),dr.s0+dx*1.15))}
+ var n=performance.now(),dt=n-dr.lt;if(dt>0){dr.v=.6*dr.v+.4*((e.clientX-dr.lx)/dt);}dr.lx=e.clientX;dr.lt=n});
+function endDrag(e){if(!dr||e.pointerId!==dr.id)return;var d=dr;dr=null;if(!run)return;
+ if(!d.moved){var r=cv.getBoundingClientRect();var x=e.clientX-r.left;stepLane(x<W/2?-1:1);return}
+ var cur=snap(tx),dir=0;
+ if(Math.abs(d.v)>0.6)dir=d.v>0?1:-1;
+ lane=Math.max(0,Math.min(LANES-1,dir&&cur===snap(d.s0)?cur+dir:cur));tx=lx(lane)}
+cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
+document.addEventListener("keydown",function(e){if(!run)return;if(e.key==="ArrowLeft")stepLane(-1);if(e.key==="ArrowRight")stepLane(1)});
+function loop(t){
+var dt=Math.min((t-last)/1000||0,.05);last=t;
+if(run){
+ speed=Math.min(260+score*.9,620);
+ score+=dt*speed/40;
+ spawnT-=dt*speed;if(spawnT<=0){spawn();spawnT=Math.max(190,330-score*.6)}
+ var ox=px;px+=(tx-px)*(1-Math.exp(-dt*16));vx=(px-ox)/Math.max(dt,.001);
+ var py=H*.78,hit=false;
+ ob.forEach(function(o){o.y+=speed*dt;if(Math.abs(o.y-py)<38&&Math.abs(lx(o.l)-px)<34)hit=true});
+ coins=coins.filter(function(c){c.y+=speed*dt;if(Math.abs(c.y-py)<40&&Math.abs(lx(c.l)-px)<38){coinsN++;return false}return c.y<H+50});
+ ob=ob.filter(function(o){return o.y<H+60});
+ roadOff=(roadOff+speed*dt)%80;
+ if(hit)die();
+}
+draw();requestAnimationFrame(loop)}
+function draw(){
+x.fillStyle="#2b2b2b";x.fillRect(0,0,W,H);
+var rw=W*.86,x0=(W-rw)/2;
+x.fillStyle="#3a3a3a";x.fillRect(x0,0,rw,H);
+x.fillStyle="#d9b25f";x.fillRect(0,0,x0,H);x.fillRect(x0+rw,0,x0,H);
+x.fillStyle="#fff";
+for(var i=1;i<LANES;i++){var lxp=x0+rw/LANES*i;for(var y=-80+roadOff;y<H;y+=80)x.fillRect(lxp-2,y,4,40)}
+x.textAlign="center";x.textBaseline="middle";x.font="44px serif";
+coins.forEach(function(c){x.font="30px serif";x.fillText("🪙",lx(c.l),c.y)});
+ob.forEach(function(o){x.font="46px serif";x.fillText(o.e,lx(o.l),o.y)});
+x.save();x.translate(px,H*.78);x.rotate(Math.max(-.35,Math.min(.35,vx/1400)));x.font="52px serif";x.fillText("🚐",0,0);x.restore();
+x.fillStyle="#fff";x.font="bold 26px system-ui";x.textAlign="right";x.fillText(Math.floor(score),W-16,34);
+x.textAlign="left";x.fillText("🪙 "+coinsN,16,34);}
+function fin(){return Math.floor(score)+coinsN*5}
+function ov(h){var o=document.getElementById("ov");o.classList.remove("hide");o.innerHTML=h}
+function newSeed(){return Math.floor(Math.random()*1e9)+1}
+function link(sc){return location.href.split("#")[0]+"#m="+seed+"."+sc}
+function shareBtn(sc){var t="اتحداك! جبت "+sc+" في لعبة الميكروباص. اكسرني: "+link(sc);
+ return '<a class="b" style="text-decoration:none;display:inline-block;background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">📲 تحدي صاحبك على واتساب</a>'}
+function go(){document.getElementById("ov").classList.add("hide");reset();run=true}
+function startSolo(){mode='solo';chal=null;duo=null;seed=newSeed();go()}
+function startDuo(){mode='duo';chal=null;seed=newSeed();duo={p:1,s1:0,s2:0};ov('<h1>لاعبين ٢</h1><p>نفس الطريق للاتنين، كل واحد بدوره</p><button class="b" id="g">دور اللاعب ١ ▶</button>');document.getElementById("g").onclick=go}
+function die(){run=false;over=true;var sc=fin();
+ if(mode==='solo'){var nb=sc>best;if(nb){best=sc;try{localStorage.setItem("mb_best",sc)}catch(e){}}
+  ov('<div style="font-size:70px">💥</div><h1>خبطت!</h1><p>النتيجة: <b>'+sc+'</b> ('+coinsN+' فلوس)</p><p>'+(nb?"رقم قياسي جديد! 🔥":"أفضل نتيجة: "+best)+'</p><button class="b" id="a">جرب تاني</button>'+shareBtn(sc)+'<button class="b" id="d" style="background:#fff">لاعبين ٢ على نفس الموبايل</button>');
+  document.getElementById("a").onclick=startSolo;document.getElementById("d").onclick=startDuo}
+ else if(mode==='chal'){var f=chal.score,r=sc>f?"كسبته! 🏆":sc<f?"صاحبك كسب 😅":"تعادل 🤝";
+  ov('<div style="font-size:70px">💥</div><h1>'+r+'</h1><p>انت: <b>'+sc+'</b> · صاحبك: <b>'+f+'</b></p><button class="b" id="a">العب تاني (نفس الطريق)</button><button class="b" id="n" style="background:#fff">طريق جديد</button>'+shareBtn(sc));
+  document.getElementById("a").onclick=go;document.getElementById("n").onclick=startSolo}
+ else{if(duo.p===1){duo.s1=sc;duo.p=2;ov('<h1>لاعب ١: '+sc+'</h1><p>سلّم الموبايل للاعب ٢</p><button class="b" id="g">دور اللاعب ٢ ▶</button>');document.getElementById("g").onclick=go}
+  else{duo.s2=sc;var r=duo.s1>sc?"اللاعب ١ كسب 🏆":duo.s1<sc?"اللاعب ٢ كسب 🏆":"تعادل 🤝";
+   ov('<h1>'+r+'</h1><p>لاعب ١: <b>'+duo.s1+'</b> · لاعب ٢: <b>'+sc+'</b></p><button class="b" id="a">ريماتش</button><button class="b" id="m" style="background:#fff">لعب فردي</button>');
+   document.getElementById("a").onclick=startDuo;document.getElementById("m").onclick=startSolo}}}
+function home(){var h='<div style="font-size:70px">🚐</div><h1>الميكروباص</h1><p>اسحب صباعك يمين وشمال عشان تحرك الميكروباص (أو دوس على الجنب)</p><p>خد الفلوس 🪙 وابعد عن العقبات</p>';
+ if(chal)h+='<p style="background:#ffd23f;color:#222;border-radius:12px;padding:8px 14px">صاحبك جاب <b>'+chal.score+'</b>. تقدر تكسره؟</p>';
+ h+=(best?'<p>أفضل نتيجة: '+best+'</p>':'')+'<button class="b" id="play">'+(chal?'اقبل التحدي':'ابدأ')+'</button>'+(chal?'':'<button class="b" id="duo" style="background:#fff">لاعبين ٢ على نفس الموبايل</button>');
+ ov(h);document.getElementById("play").onclick=chal?function(){mode='chal';seed=chal.seed;go()}:startSolo;
+ var d=document.getElementById("duo");if(d)d.onclick=startDuo}
+(function(){var m=/#m=(\d+)\.(\d+)/.exec(location.hash);if(m)chal={seed:+m[1],score:+m[2]}})();
+home();
+reset();requestAnimationFrame(function(t){last=t;loop(t)});
+</script></body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>مين الأذكى؟ | تحدي المعلومات المصرية</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(160deg,#1b1340,#3a1c71 55%,#b0472f);color:#fff;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;padding:18px;display:flex;flex-direction:column;min-height:100vh}
+h1{font-size:34px;margin:10px 0 4px;text-align:center}
+.sub{text-align:center;opacity:.85;margin-bottom:14px}
+.card{background:rgba(255,255,255,.1);border-radius:20px;padding:14px;margin-bottom:12px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;margin:10px 0;font-size:20px;font-weight:700;color:#1b1340;background:#ffd23f;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}.btn.alt{background:#fff}
+.lv{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-radius:16px;padding:14px 16px;margin:8px 0;font-size:19px;font-weight:700;background:#fff;color:#1b1340;cursor:pointer;font-family:inherit;text-align:right}
+.lv small{display:block;font-weight:500;font-size:13px;opacity:.7;margin-top:2px}
+.lv.lock{background:rgba(255,255,255,.18);color:#fff;opacity:.7;cursor:default}
+.lv .st{font-size:20px;letter-spacing:2px}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:8px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:100%;background:#4ade80}
+.q{font-size:23px;line-height:1.5;font-weight:700;text-align:center;margin:6px 0 12px;min-height:100px;display:flex;align-items:center;justify-content:center}
+.ans{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;margin:8px 0;font-size:19px;font-weight:600;background:#fff;color:#1b1340;cursor:pointer;font-family:inherit}
+.ans.ok{background:#22c55e;color:#fff}.ans.no{background:#ef4444;color:#fff}
+.big{font-size:60px;text-align:center;margin:4px 0}
+.score{font-size:44px;text-align:center;font-weight:800}
+.rank{text-align:center;font-size:21px;margin:6px 0 10px}
+.fact{text-align:center;font-size:15px;opacity:.9;min-height:22px;margin-top:6px}
+</style></head><body><div id="app"></div>
+<script>
+var Q=[[["عاصمة مصر؟", "القاهرة", "الإسكندرية", "الجيزة", "أسوان"], ["أشهر نهر في مصر؟", "النيل", "الفرات", "الأردن", "دجلة"], ["إيه اللغة الرسمية في مصر؟", "العربية", "الإنجليزية", "الفرنسية", "القبطية"], ["أي بحر على شمال مصر؟", "البحر المتوسط", "البحر الأسود", "بحر قزوين", "بحر البلطيق"], ["أي بحر بين مصر والسعودية؟", "البحر الأحمر", "البحر الأسود", "بحر قزوين", "بحر البلطيق"], ["قناة السويس بتوصل بين؟", "المتوسط والأحمر", "الأسود والأحمر", "قزوين والمتوسط", "الأطلنطي والهادي"], ["أكلة شعبية مصرية من الأرز والمكرونة والعدس؟", "كشري", "محشي", "ملوخية", "فتة"], ["الفول المدمس بيتعمل من؟", "الفول", "الحمص", "العدس", "الفاصوليا"], ["أبو الهول الكبير موجود في؟", "الجيزة", "الأقصر", "أسوان", "الإسكندرية"], ["الهرم الأكبر هو مقبرة الملك؟", "خوفو", "خفرع", "منقرع", "زوسر"], ["كام هرم في مجمع أهرامات الجيزة الرئيسي؟", "٣", "٢", "٥", "٧"], ["السد العالي موجود في؟", "أسوان", "الأقصر", "سوهاج", "قنا"], ["البحيرة الصناعية اللي ورا السد العالي اسمها؟", "بحيرة ناصر", "بحيرة قارون", "بحيرة المنزلة", "بحيرة البردويل"], ["شرم الشيخ في أنهي محافظة؟", "جنوب سيناء", "البحر الأحمر", "مطروح", "الإسماعيلية"], ["الغردقة على أنهي بحر؟", "البحر الأحمر", "البحر المتوسط", "بحيرة ناصر", "النيل"], ["معبد الكرنك موجود في؟", "الأقصر", "أسوان", "المنيا", "دمياط"], ["الملك اللي مقبرته الذهبية اكتشفها هوارد كارتر؟", "توت عنخ آمون", "رمسيس الثاني", "خوفو", "أخناتون"], ["العملة الرسمية في مصر؟", "الجنيه", "الدينار", "الريال", "الدرهم"], ["مين لقبها كوكب الشرق؟", "أم كلثوم", "فيروز", "أسمهان", "ليلى مراد"], ["المتحف المصري الكبير موجود جنب أهرامات؟", "الجيزة", "سقارة", "دهشور", "الفيوم"], ["الإسكندرية هي؟", "ثاني أكبر مدينة في مصر", "العاصمة", "أصغر محافظة", "مدينة صحراوية"], ["أكبر مدينة في مصر؟", "القاهرة", "الإسكندرية", "بورسعيد", "المنصورة"]], [["كام محافظة في مصر؟", "٢٧", "٢٥", "٢٩", "٢٢"], ["أعلى جبل في مصر؟", "جبل كاترين", "جبل المقطم", "جبل عتاقة", "جبل الجلالة"], ["مين أول رئيس لمصر؟", "محمد نجيب", "جمال عبد الناصر", "أنور السادات", "حسني مبارك"], ["ثورة يوليو كانت سنة؟", "١٩٥٢", "١٩٤٨", "١٩٥٦", "١٩٦٧"], ["حرب أكتوبر كانت سنة؟", "١٩٧٣", "١٩٦٧", "١٩٥٦", "١٩٨٢"], ["نجيب محفوظ فاز بجايزة نوبل في الأدب سنة؟", "١٩٨٨", "١٩٧٨", "١٩٩٩", "٢٠٠٥"], ["أحمد زويل فاز بنوبل في؟", "الكيمياء", "الطب", "الفيزياء", "الأدب"], ["قناة السويس اتفتحت للملاحة سنة؟", "١٨٦٩", "١٨٠٥", "١٩١٤", "١٩٥٢"], ["طول قناة السويس تقريبًا؟", "١٩٣ كم", "٩٣ كم", "٣٩٣ كم", "٥٩٣ كم"], ["مين بدأ بناء قلعة القاهرة المعروفة بقلعة صلاح الدين؟", "صلاح الدين الأيوبي", "محمد علي", "قلاوون", "بيبرس"], ["حجر رشيد موجود حاليًا في؟", "المتحف البريطاني", "متحف اللوفر", "المتحف المصري", "متحف برلين"], ["معبد أبو سمبل بناه الملك؟", "رمسيس الثاني", "خوفو", "حتشبسوت", "أمنحتب"], ["السد العالي بدأ بناؤه سنة؟", "١٩٦٠", "١٩٥٢", "١٩٧٠", "١٩٨٠"], ["نادي الأهلي اتأسس سنة؟", "١٩٠٧", "١٩١١", "١٩٢٠", "١٩٣٠"], ["أكتر منتخب فاز ببطولة أمم أفريقيا؟", "مصر", "الكاميرون", "غانا", "نيجيريا"], ["أول منتخب أفريقي وصل لنهائيات كأس العالم (١٩٣٤)؟", "مصر", "المغرب", "نيجيريا", "السنغال"], ["أكتر نادي فاز بدوري أبطال أفريقيا؟", "الأهلي", "الزمالك", "الوداد", "الترجي"], ["القاهرة اتأسست سنة؟", "٩٦٩م", "٦٤١م", "١٢٥٠م", "١٨٠٥م"], ["مين أسس مدينة الإسكندرية؟", "الإسكندر الأكبر", "بطليموس", "يوليوس قيصر", "كليوباترا"], ["دار الأوبرا الخديوية اتفتحت سنة؟", "١٨٦٩", "١٨٠٥", "١٩١٩", "١٩٥٢"], ["مين يعتبر مؤسس مصر الحديثة؟", "محمد علي باشا", "الخديوي إسماعيل", "جمال عبد الناصر", "سعد زغلول"], ["معاهدة السلام بين مصر وإسرائيل اتوقعت سنة؟", "١٩٧٩", "١٩٧٣", "١٩٦٧", "١٩٨٩"]], [["الجامع الأزهر اتأسس في عهد؟", "الفاطميين", "الأيوبيين", "المماليك", "العثمانيين"], ["سعد زغلول قاد ثورة سنة؟", "١٩١٩", "١٩٥٢", "١٨٨٢", "١٩٧٧"], ["الجامعة العربية اتأسست في القاهرة سنة؟", "١٩٤٥", "١٩٤٨", "١٩٥٢", "١٩٥٦"], ["أنور السادات فاز بنوبل في؟", "السلام", "الأدب", "الكيمياء", "الاقتصاد"], ["محمد البرادعي فاز بنوبل للسلام سنة؟", "٢٠٠٥", "١٩٩٩", "١٩٨٨", "٢٠١١"], ["العدوان الثلاثي سنة ١٩٥٦ شاركت فيه؟", "بريطانيا وفرنسا وإسرائيل", "أمريكا وروسيا وألمانيا", "إيطاليا وإسبانيا واليونان", "تركيا وإيران والعراق"], ["طول أبو الهول تقريبًا؟", "٧٣ متر", "٢٣ متر", "١٧٣ متر", "٤٣ متر"], ["ارتفاع الهرم الأكبر الأصلي تقريبًا؟", "١٤٧ متر", "٩٧ متر", "١٩٧ متر", "٢٤٧ متر"], ["الهرم الأكبر هو الوحيد اللي لسه موجود من؟", "عجائب الدنيا السبع القديمة", "عجائب الدنيا الجديدة", "سبع قلاع مصرية", "سبع مقابر ملكية"], ["مين اللي أشرف على بناء هرم زوسر المدرج؟", "إيمحتب", "خوفو", "حور محب", "أحمس"], ["معبد حتشبسوت موجود في؟", "الدير البحري", "الكرنك", "أبو سمبل", "فيلة"], ["حتشبسوت كانت؟", "ملكة حكمت كفرعون", "وزيرة", "كاهنة", "أميرة"], ["معركة قادش كانت بين رمسيس الثاني و؟", "الحيثيين", "الفرس", "الآشوريين", "الرومان"], ["معركة عين جالوت سنة ١٢٦٠ هزم فيها المصريون؟", "المغول", "الصليبيين", "الفرس", "الروم"], ["معركة العلمين كانت في؟", "الحرب العالمية التانية", "الحرب العالمية الأولى", "حرب أكتوبر", "حرب ١٩٦٧"], ["قلعة قايتباي في الإسكندرية على جزيرة اسمها؟", "فاروس", "المنتزه", "أبو قير", "شاطبي"], ["تمثال نفرتيتي النصفي موجود في؟", "متحف برلين", "القاهرة", "لندن", "باريس"], ["المتحف المصري في ميدان التحرير اتبنى سنة؟", "١٩٠٢", "١٨٦٩", "١٩٥٢", "١٨٠٥"], ["مين لقبه أمير الشعراء؟", "أحمد شوقي", "حافظ إبراهيم", "صلاح جاهين", "أمل دنقل"], ["مين لقبه عميد الأدب العربي؟", "طه حسين", "نجيب محفوظ", "العقاد", "توفيق الحكيم"], ["واحة سيوة في محافظة؟", "مطروح", "الوادي الجديد", "الفيوم", "الجيزة"], ["أنهي بحر النيل بيصب فيه؟", "المتوسط", "الأحمر", "الأسود", "الميت"]], [["معبد وحي آمون موجود في واحة؟", "سيوة", "الخارجة", "الداخلة", "البحرية"], ["تمثال نهضة مصر نحته؟", "محمود مختار", "جمال السجيني", "راغب عياد", "صلاح طاهر"], ["أطول مبنى في أفريقيا (برج في العاصمة الإدارية) ارتفاعه تقريبًا؟", "٣٩٤ متر", "١٨٧ متر", "٣٠٠ متر", "٤٥٠ متر"], ["معاهدة السلام بين مصر وإسرائيل اتوقعت في؟", "واشنطن", "القاهرة", "جنيف", "لندن"], ["هرم زوسر المدرج اتبنى في الأسرة؟", "الثالثة", "الرابعة", "الأولى", "الثامنة عشرة"], ["أصغر أهرامات الجيزة التلاتة هو هرم؟", "منقرع", "خوفو", "خفرع", "زوسر"], ["هرم خفرع قدامه تمثال؟", "أبو الهول", "رمسيس", "نفرتيتي", "توت عنخ آمون"], ["مين آخر ملكة في أسرة البطالمة؟", "كليوباترا", "نفرتيتي", "حتشبسوت", "نفرتاري"], ["قناة السويس اتفتحت في شهر؟", "نوفمبر", "أكتوبر", "مارس", "يوليو"], ["مساحة مصر تقريبًا؟", "مليون كم²", "٥٠٠ ألف كم²", "مليونين كم²", "٢٥٠ ألف كم²"], ["سيناء هي الجزء الوحيد من مصر في قارة؟", "آسيا", "أفريقيا", "أوروبا", "أستراليا"], ["أول مصري وعربي يفوز بنوبل في العلوم؟", "أحمد زويل", "مجدي يعقوب", "فاروق الباز", "محمد البرادعي"], ["قلعة صلاح الدين بدأ بناؤها سنة؟", "١١٧٦م", "١٠٧٦م", "١٢٧٦م", "١٣٧٦م"], ["القاهرة اتأسست في عهد؟", "الدولة الفاطمية", "الدولة الأيوبية", "دولة المماليك", "الدولة العثمانية"], ["اتفاقية السلام مع إسرائيل وقعها مع بيجين؟", "أنور السادات", "جمال عبد الناصر", "حسني مبارك", "محمد نجيب"], ["حرب أكتوبر ١٩٧٣ اسمها كمان؟", "حرب رمضان", "حرب الاستنزاف", "حرب السويس", "حرب الأيام الستة"], ["مين فاز بنوبل للسلام سنة ١٩٧٨؟", "أنور السادات", "جمال عبد الناصر", "محمد البرادعي", "نجيب محفوظ"], ["كأس العالم ١٩٣٤ اللي شاركت فيه مصر اتعمل في؟", "إيطاليا", "فرنسا", "البرازيل", "ألمانيا"], ["الأهلي اتأسس في شهر؟", "أبريل", "مايو", "يناير", "نوفمبر"], ["الجامعة العربية اتأسست بكام دولة في الأول؟", "٧", "٥", "١٠", "٢٢"], ["حجر رشيد مكتوب بكام خط؟", "٣ (هيروغليفي وديموطيقي ويوناني)", "٢ (هيروغليفي وعربي)", "٤", "١"], ["مين افتتحت أوبرا القاهرة الأصلية في عهده؟", "الخديوي إسماعيل", "محمد علي", "الملك فؤاد", "فاروق"]], [["شامبليون نشر أول اختراق في فك رموز حجر رشيد سنة؟", "١٨٢٢", "١٧٩٩", "١٨٤٠", "١٨٠٢"], ["حجر رشيد اتكتشف سنة؟", "١٧٩٩", "١٨٢٢", "١٧٨٩", "١٨٠٥"], ["الجامع الأزهر اتأسس سنة؟", "٩٧٠م", "٨٧٠م", "١٠٧٠م", "١١٧٠م"], ["طول قناة السويس بالظبط تقريبًا؟", "١٩٣٫٣ كم", "١٦٣٫٣ كم", "٢١٣٫٣ كم", "٢٣٣٫٣ كم"], ["ارتفاع الهرم الأكبر الأصلي بالذراع الملكي؟", "٢٨٠ ذراع", "١٨٠ ذراع", "٣٨٠ ذراع", "٤٨٠ ذراع"], ["طول ضلع قاعدة الهرم الأكبر تقريبًا؟", "٢٣٠٫٦ متر", "١٣٠٫٦ متر", "٣٣٠٫٦ متر", "٤٣٠٫٦ متر"], ["ارتفاع أبو الهول تقريبًا؟", "٢٠ متر", "٤٠ متر", "١٠ متر", "٦٠ متر"], ["هرم زوسر المدرج اتبنى في القرن؟", "٢٧ ق.م", "٢٠ ق.م", "١٥ ق.م", "١٠ ق.م"], ["معركة قادش حصلت في القرن؟", "١٣ ق.م", "٨ ق.م", "٣ ق.م", "١٩ ق.م"], ["نتيجة معركة قادش عمومًا؟", "تعادل (ما حدش حسمها)", "انتصار ساحق للحيثيين", "انتصار ساحق لمصر", "استسلام مصر"], ["مدة حكم رمسيس الثاني؟", "٦٦ سنة", "٢٠ سنة", "٣٠ سنة", "١٠٠ سنة"], ["مين قاد المماليك في معركة عين جالوت؟", "قطز", "قلاوون", "برقوق", "قايتباي"], ["معركة العلمين اتعملت سنة؟", "١٩٤٢", "١٩٣٩", "١٩٤٥", "١٩٥٦"], ["الأهلي اتأسس في يوم؟", "٢٤ أبريل ١٩٠٧", "١ مايو ١٩١١", "٢٥ يناير ١٩٣٠", "٢٣ يوليو ١٩٥٢"], ["معاهدة السلام مع إسرائيل اتوقعت في؟", "٢٦ مارس ١٩٧٩", "٦ أكتوبر ١٩٧٣", "١٧ سبتمبر ١٩٧٨", "٢٣ يوليو ١٩٥٢"], ["حجر رشيد فيه مرسوم الملك؟", "بطليموس الخامس", "رمسيس الثاني", "خوفو", "أحمس"], ["مين دخلت الأهرامات في؟ حجر رشيد فيه مرسوم الملك؟", "بطليموس الخامس", "رمسيس الثاني", "خوفو", "أحمس"], ["المتحف المصري الكبير موجود في؟", "الجيزة", "الزمالك", "التحرير", "الفسطاط"], ["الجامعة العربية اتأسست يوم؟", "٢٢ مارس ١٩٤٥", "٦ أكتوبر ١٩٧٣", "١٧ نوفمبر ١٨٦٩", "٢٣ يوليو ١٩٥٢"], ["أحمد زويل أول إفريقي يفوز بنوبل في؟", "الكيمياء", "الطب", "الفيزياء", "الأدب"], ["منقرع هو صاحب أصغر هرم في؟", "الجيزة", "سقارة", "دهشور", "اللاهون"], ["هرم الجيزة الأكبر اتبنى حوالي سنة؟", "٢٦٠٠ ق.م", "٣٠٠٠ ق.م", "٢٠٠٠ ق.م", "١٠٠٠ ق.م"]]];
+var NAMES=["١. مبتدئ","٢. شاطر","٣. متمكن","٤. خبير","٥. أسطورة"];
+var DESC=["أسئلة سهلة تسخن بيها","معلومات عامة عن مصر","تاريخ وحضارة","تفاصيل صعبة","للعباقرة بس"];
+var TIME=[15,15,14,12,10];
+var PASS=7,N=10;
+var app=document.getElementById("app"),S={},mem={},CH=null;
+function mk(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seeded(arr,r){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
+function newSeed(){return Math.floor(Math.random()*1e9)+1}
+function load(){try{var j=localStorage.getItem("mak_v2");if(j)mem=JSON.parse(j)}catch(e){}if(!mem.stars)mem.stars=[0,0,0,0,0];if(!mem.best)mem.best=[0,0,0,0,0]}
+function save(){try{localStorage.setItem("mak_v2",JSON.stringify(mem))}catch(e){}}
+function unlocked(i){return i===0||mem.stars[i-1]>0}
+function stars(n){return"★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+function link(){return location.href.split("#")[0]+"#c="+[S.lv,S.seed,S.score,S.right].join(".")}
+function wa(){var t="اتحداك! جبت "+S.right+"/10 ("+S.score+" نقطة) في مين الأذكى؟ "+NAMES[S.lv]+". اكسرني: "+link();return"https://wa.me/?text="+encodeURIComponent(t)}
+function menu(){
+ var h='<div class="big">🧠</div><h1>مين الأذكى؟</h1><div class="sub">تحدي المعلومات المصرية · ٥ مراحل · '+Q.reduce(function(a,b){return a+b.length},0)+' سؤال</div>';
+ for(var i=0;i<5;i++){var u=unlocked(i);
+  h+='<button class="lv'+(u?'':' lock')+'" data-i="'+i+'"><span>'+(u?'':'🔒 ')+NAMES[i]+'<small>'+(u?DESC[i]+(mem.best[i]?' · أفضل نتيجة '+mem.best[i]:''):'اعدّي المرحلة اللي قبلها (٧ من ١٠)')+'</small></span><span class="st">'+(u?stars(mem.stars[i]):'')+'</span></button>'}
+ h+='<button class="btn alt" id="duo">👥 لاعبين ٢ على نفس الموبايل</button><div class="fact">لازم تجاوب ٧ من ١٠ صح عشان تفتح المرحلة اللي بعدها. بعد أي جولة تقدر تتحدى صاحبك برابط.</div>';
+ app.innerHTML=h;
+ document.querySelectorAll(".lv").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(unlocked(i))start(i,newSeed(),"solo")}});
+ document.getElementById("duo").onclick=duoPick}
+function build(lv,seed,count){var r=mk(seed);return seeded(Q[lv],r).slice(0,count).map(function(q){return{q:q[0],o:seeded([0,1,2,3],r).map(function(k){return{t:q[1+k],c:k===0}})}})}
+function start(lv,seed,mode){S={lv:lv,seed:seed,mode:mode,qs:build(lv,seed,N),i:0,score:0,right:0,streak:0};next()}
+function showQ(){
+ var s=S,q=s.qs[s.i];s.T=TIME[s.lv];s.t=s.T;s.locked=false;
+ var who=s.mode==="duo"?'<span>لاعب '+(s.i%2+1)+'</span>':'<span>'+NAMES[s.lv]+'</span>';
+ var sc=s.mode==="duo"?'<span>'+s.sc[0]+' : '+s.sc[1]+'</span>':'<span>🔥 '+s.streak+'</span><span>⭐ '+s.score+'</span>';
+ app.innerHTML='<div class="top">'+who+'<span>'+(s.i+1)+'/'+s.qs.length+'</span>'+sc+'</div><div class="bar"><i id="bar"></i></div><div class="q">'+q.q+'</div><div id="opts"></div><div class="fact" id="fb"></div>';
+ var box=document.getElementById("opts");
+ q.o.forEach(function(o){var b=document.createElement("button");b.className="ans";b.textContent=o.t;b.onclick=function(){pick(b,o)};b._o=o;box.appendChild(b)});
+ clearInterval(s.iv);s.iv=setInterval(function(){s.t-=.1;var bar=document.getElementById("bar");if(bar){bar.style.width=(Math.max(s.t,0)/s.T*100)+"%";if(s.t<4)bar.style.background="#ef4444"}if(s.t<=0){clearInterval(s.iv);pick(null,{c:false})}},100)}
+function next(){
+ var s=S;if(s.i>=s.qs.length)return s.mode==="duo"?duoEnd():end();
+ if(s.mode==="duo"){app.innerHTML='<div class="big">👤</div><h1>دور لاعب '+(s.i%2+1)+'</h1><div class="sub">النتيجة '+s.sc[0]+' : '+s.sc[1]+'</div><button class="btn" id="rdy">جاهز</button>';document.getElementById("rdy").onclick=showQ}
+ else showQ()}
+function pick(btn,o){
+ var s=S;if(s.locked)return;s.locked=true;clearInterval(s.iv);
+ document.querySelectorAll(".ans").forEach(function(b){if(b._o.c)b.classList.add("ok")});
+ var fb=document.getElementById("fb");
+ if(s.mode==="duo"){var p=s.i%2;if(o.c){s.sc[p]+=100+Math.round(s.t*5);fb.textContent="✔ صح!"}else{if(btn)btn.classList.add("no");fb.textContent=btn?"✘ غلط":"⏰ الوقت خلص"}}
+ else if(o.c){s.streak++;s.right++;var pts=(100+s.lv*20)+Math.round(s.t*5)+(s.streak>2?50:0);s.score+=pts;fb.textContent="✔ صح! +"+pts}
+ else{if(btn)btn.classList.add("no");s.streak=0;fb.textContent=btn?"✘ غلط":"⏰ الوقت خلص"}
+ s.i++;setTimeout(next,1100)}
+function duoPick(){
+ var h='<h1>👥 لاعبين ٢</h1><div class="sub">اختار المرحلة، بتتناوبوا على ٢٠ سؤال</div>';
+ for(var i=0;i<5;i++)h+='<button class="lv" data-i="'+i+'"><span>'+NAMES[i]+'<small>'+DESC[i]+'</small></span></button>';
+ h+='<button class="btn alt" id="mn">رجوع</button>';app.innerHTML=h;
+ document.querySelectorAll(".lv").forEach(function(b){b.onclick=function(){var lv=+b.getAttribute("data-i"),seed=newSeed();S={lv:lv,seed:seed,mode:"duo",qs:build(lv,seed,20),i:0,sc:[0,0]};next()}});
+ document.getElementById("mn").onclick=menu}
+function duoEnd(){
+ var s=S,a=s.sc[0],b=s.sc[1],r=a>b?"لاعب ١ كسب 🏆":a<b?"لاعب ٢ كسب 🏆":"تعادل 🤝";
+ app.innerHTML='<div class="big">🎉</div><h1>'+r+'</h1><div class="score">'+a+' : '+b+'</div><button class="btn" id="again">ريماتش</button><button class="btn alt" id="mn">القائمة</button>';
+ document.getElementById("again").onclick=duoPick;document.getElementById("mn").onclick=menu}
+function end(){
+ var s=S,lv=s.lv,ok=s.right>=PASS,st=s.right>=10?3:s.right>=9?2:ok?1:0;
+ var first=false,solo=s.mode==="solo";
+ if(solo){first=ok&&mem.stars[lv]===0&&lv<4;if(st>mem.stars[lv])mem.stars[lv]=st;if(s.score>mem.best[lv])mem.best[lv]=s.score;save()}
+ var h='<div class="big">'+(ok?'🎉':'😅')+'</div><div class="score">'+s.right+' / '+N+'</div>';
+ if(s.mode==="chal"){var f=CH,res=s.score>f.score?"كسبت صاحبك! 🏆":s.score<f.score?"صاحبك كسب 😅":(s.right>f.right?"كسبت صاحبك! 🏆":s.right<f.right?"صاحبك كسب 😅":"تعادل 🤝");
+  h+='<div class="rank">'+res+'</div><div class="card" style="text-align:center">انت: <b>'+s.score+'</b> نقطة ('+s.right+'/10)<br>صاحبك: <b>'+f.score+'</b> نقطة ('+f.right+'/10)</div>'}
+ else h+='<div class="rank">'+(ok?stars(st)+'<br>'+(lv===4?'خلصت كل المراحل! أنت أسطورة 🏆':'عدّيت المرحلة!'):'محتاج '+PASS+' عشان تعدّي. حاول تاني')+'</div><div class="card" style="text-align:center">النقاط: <b>'+s.score+'</b></div>';
+ if(first)h+='<div class="card" style="text-align:center">🔓 اتفتحت: '+NAMES[lv+1]+'</div>';
+ if(solo&&ok&&lv<4)h+='<button class="btn" id="nx">المرحلة الجاية</button>';
+ h+='<a class="btn" style="background:#25d366;color:#fff;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+wa()+'">📲 تحدي صاحبك على واتساب</a><button class="btn alt" id="again">العب تاني (أسئلة جديدة)</button><button class="btn alt" id="mn">القائمة</button>';
+ app.innerHTML=h;
+ var nx=document.getElementById("nx");if(nx)nx.onclick=function(){start(lv+1,newSeed(),"solo")};
+ document.getElementById("again").onclick=function(){start(lv,newSeed(),"solo")};
+ document.getElementById("mn").onclick=menu}
+function challengeHome(){
+ app.innerHTML='<div class="big">⚔️</div><h1>صاحبك بيتحداك!</h1><div class="card" style="text-align:center">'+NAMES[CH.lv]+'<br>صاحبك جاب <b>'+CH.score+'</b> نقطة ('+CH.right+'/10)<br>نفس الأسئلة. تقدر تكسره؟</div><button class="btn" id="acc">اقبل التحدي</button><button class="btn alt" id="mn">اللعب العادي</button>';
+ document.getElementById("acc").onclick=function(){start(CH.lv,CH.seed,"chal")};document.getElementById("mn").onclick=function(){CH=null;menu()}}
+load();
+var m=/#c=(\d+)\.(\d+)\.(\d+)\.(\d+)/.exec(location.hash);
+if(m&&+m[1]<5){CH={lv:+m[1],seed:+m[2],score:+m[3],right:+m[4]};challengeHome()}else menu();
+</script></body></html>
